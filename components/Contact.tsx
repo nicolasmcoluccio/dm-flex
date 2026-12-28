@@ -61,18 +61,10 @@ export default function Contact() {
       } else {
         throw new Error(`Error ${response.status}: ${response.text}`);
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error al enviar el email:', error);
       setStatus('error');
-      
-      // Mensajes de error más específicos
-      if (error?.text?.includes('Public Key is invalid')) {
-        setErrorMessage('La clave pública de EmailJS no es válida. Verificá tu configuración en el archivo .env. Revisá: https://dashboard.emailjs.com/admin/account');
-      } else if (error?.text?.includes('Service ID') || error?.status === 400) {
-        setErrorMessage('Error en la configuración de EmailJS. Verificá que el Service ID y Template ID sean correctos en tu archivo .env');
-      } else {
-        setErrorMessage('Hubo un error al enviar tu solicitud. Por favor, intentá nuevamente o contactanos directamente por WhatsApp.');
-      }
+      setErrorMessage('Hubo un error al enviar tu solicitud. Por favor, intentá nuevamente o contactanos directamente por WhatsApp.');
     }
   };
 
@@ -121,7 +113,7 @@ export default function Contact() {
                     <div className="ml-5">
                       <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Atención Inmediata</p>
                       <p className="text-lg font-semibold text-slate-200">11 6942 0902</p>
-                      <span className="text-xs text-green-500 font-medium">● Disponible ahora</span>
+                      <span className="text-xs text-green-500 font-medium">Lunes a sábado</span>
                     </div>
                   </a>
 
@@ -168,13 +160,13 @@ export default function Contact() {
                     <p className="text-slate-500">Completá los datos para recibir tu presupuesto.</p>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <input type="text" name="name" required value={formState.name} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="Nombre o Empresa" />
-                    <input type="tel" name="phone" required value={formState.phone} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="Celular" />
+                    <input type="text" name="name" aria-label="Nombre o Empresa" autoComplete="name" required value={formState.name} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="Nombre o Empresa" />
+                    <input type="tel" name="phone" aria-label="Celular" autoComplete="tel" required value={formState.phone} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="Celular" />
                   </div>
-                  <input type="email" name="email" required value={formState.email} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="Email" />
-                  <textarea name="message" required rows={4} value={formState.message} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="¿Cuántos paquetes enviás por día?" />
+                  <input type="email" name="email" aria-label="Email" autoComplete="email" required value={formState.email} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="Email" />
+                  <textarea name="message" aria-label="¿Cuántos paquetes enviás por día?" required rows={4} value={formState.message} onChange={handleChange} className="w-full px-5 py-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-900" placeholder="¿Cuántos paquetes enviás por día?" />
                   <button type="submit" disabled={status === 'sending'} className="w-full bg-orange-600 text-white font-black py-5 rounded-2xl flex items-center justify-center gap-3">
-                    {status === 'sending' ? <Loader2 className="animate-spin" /> : 'ENVIAR SOLICITUD'}
+                    {status === 'sending' ? <><Loader2 className="animate-spin" /> ENVIANDO...</> : 'ENVIAR SOLICITUD'}
                   </button>
                 </form>
               )}
