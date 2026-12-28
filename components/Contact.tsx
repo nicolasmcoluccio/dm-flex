@@ -10,8 +10,32 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TE
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
 const EMAIL_DESTINO = 'dmflex.ar@gmail.com'; // Email donde recibirás las cotizaciones
 
+const WHATSAPP_URL = 'https://wa.me/5491169420902';
+
+type FormData = { name: string; email: string; phone: string; message: string };
+
+// Arma el link de WhatsApp con lo que la persona ya completó en el formulario
+function buildWhatsAppUrl(form: FormData) {
+  const details = [
+    ['Nombre o empresa', form.name],
+    ['Celular', form.phone],
+    ['Email', form.email],
+    ['Paquetes por día / consulta', form.message],
+  ]
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value.trim()}`);
+
+  if (details.length === 0) return WHATSAPP_URL;
+
+  // Un dato por renglón. Se usa CRLF porque algunas versiones de WhatsApp ignoran el salto simple
+  const text = ['¡Hola! Vengo de la web y quiero pedir una cotización.', ...details]
+    .join('\n')
+    .replace(/\r?\n/g, '\r\n');
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+}
+
 export default function Contact() {
-  const [formState, setFormState] = useState({
+  const [formState, setFormState] = useState<FormData>({
     name: '',
     email: '',
     phone: '',
@@ -19,6 +43,8 @@ export default function Contact() {
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+
+  const whatsAppUrl = buildWhatsAppUrl(formState);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,7 +132,7 @@ export default function Contact() {
                     </div>
                   </a>
 
-                  <a href="https://wa.me/5491169420902" target="_blank" rel="noreferrer" className="flex items-start group">
+                  <a href={whatsAppUrl} target="_blank" rel="noreferrer" className="flex items-start group">
                     <div className="bg-slate-800 p-4 rounded-2xl group-hover:bg-green-500/20 group-hover:text-green-500 transition-all">
                       <Phone className="w-6 h-6" />
                     </div>
@@ -150,7 +176,7 @@ export default function Contact() {
                   <p className="text-slate-500 text-lg mb-4 max-w-sm">{errorMessage}</p>
                   <div className="flex gap-4">
                     <button onClick={() => setStatus('idle')} className="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold">Intentar de nuevo</button>
-                    <a href="https://wa.me/5491169420902" target="_blank" rel="noreferrer" className="bg-green-500 text-white px-8 py-3 rounded-xl font-bold">Contactar por WhatsApp</a>
+                    <a href={whatsAppUrl} target="_blank" rel="noreferrer" className="bg-green-500 text-white px-8 py-3 rounded-xl font-bold">Contactar por WhatsApp</a>
                   </div>
                 </div>
               ) : (
