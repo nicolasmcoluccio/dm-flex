@@ -50,7 +50,7 @@ const Services: React.FC = () => {
         <div className="mt-16 bg-blue-900 rounded-2xl p-8 md:p-12 text-center text-white relative overflow-hidden">
           <div className="relative z-10">
              <h3 className="text-2xl md:text-3xl font-bold mb-4">Cobertura ampliada</h3>
-             <p className="text-blue-100 text-lg mb-6">Llegamos a todos los cordones de GBA y CABA.</p>
+             <p className="text-blue-100 text-lg mb-6">Operamos en Zona Sur, CABA y más.</p>
              <div className="flex justify-center items-center gap-2 text-orange-400 font-semibold">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>Servicio garantizado</span>

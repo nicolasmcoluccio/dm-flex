@@ -101,7 +101,7 @@ export default function Contact() {
                       <Mail className="w-6 h-6" />
                     </div>
                     <div className="ml-5">
-                      <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Email Corporativo</p>
+                      <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Email</p>
                       <p className="text-lg font-semibold text-slate-200">dmflex.ar@gmail.com</p>
                     </div>
                   </a>
@@ -123,7 +123,7 @@ export default function Contact() {
                     </div>
                     <div className="ml-5">
                       <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Operación Central</p>
-                      <p className="text-lg font-semibold text-slate-200">Zona Sur & CABA</p>
+                      <p className="text-lg font-semibold text-slate-200">Zona Sur, CABA y más</p>
                     </div>
                   </div>
                 </div>

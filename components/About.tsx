@@ -27,7 +27,7 @@ const areas = [
     subtitle: 'Cada entrega cuenta',
     description:
       'Especialistas en diseño de experiencia que cuidan cada detalle, para que quien te compra reciba un servicio impecable.',
-    points: ['Calidad UX', 'Trato cercano'],
+    points: ['Seguimiento cercano', 'Atención personalizada'],
     icon: Users,
     iconBg: 'bg-orange-600',
     accent: 'text-orange-400',
